@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>年末放映室 · 2026 我的年度最佳</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24221f;background:radial-gradient(#dedacf 0.8px,transparent 1px) 0 0/17px 17px,#faf8ef;font:15px system-ui,"Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fffef8;border:2px solid;border-radius:10px;padding:9px 16px;font-weight:750;transition:.15s}button:hover{transform:translateY(-2px);box-shadow:2px 3px #24221f}button:active{transform:translateY(1px)}header,nav,.line,.brand{display:flex;align-items:center;gap:12px}header,main{width:min(1100px,92%);margin:auto}header{padding:21px 0}.brand{font-weight:950;font-size:20px;gap:6px;margin-right:auto}.gold{background:#ffda47;box-shadow:3px 3px #24221f}svg{width:20px;height:20px;flex:none}.brand svg{width:44px;height:44px}h1{margin:36px auto 14px;display:flex;align-items:center;justify-content:center;font-size:clamp(27px,5vw,63px);font-weight:1000;letter-spacing:-.055em;line-height:1.15;gap:.3em;-webkit-text-stroke:.025em}h1 b{font:1000 1em Arial;letter-spacing:-.06em;background:#ffda47;padding:0 .18em;border:3px solid;border-radius:14px;transform:rotate(-6deg);box-shadow:4px 4px}h1 span{position:relative}h1 span:after{content:"";position:absolute;bottom:-.08em;right:0;width:66%;height:.15em;background:#ff956f;transform:rotate(-2deg);z-index:-1;border-radius:50%}h1 svg{width:1em;height:1em}p{text-align:center;color:#706b61;margin:22px 0 38px}nav{gap:9px;margin-bottom:19px;flex-wrap:wrap}nav button{border-radius:30px;padding:8px 17px;font-size:15px}nav .on{background:#24221f;color:white;border-color:#24221f}#count{margin-left:auto;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}i{display:block;width:96px;height:12px;border:2px solid;border-radius:12px;background:linear-gradient(90deg,#ffda47 var(--n),white var(--n))}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 17px}.tile{position:relative;padding:0;overflow:hidden;flex-direction:column;gap:0;box-shadow:3px 4px;border-radius:16px;background:#fffef9}.tile:hover{box-shadow:4px 6px;transform:translateY(-3px)}.cover{width:100%;aspect-ratio:1.24;display:grid;place-items:center;position:relative;background:var(--bg);overflow:hidden}.cover svg{width:54%;height:auto;transform:rotate(-7deg)}.tile:nth-child(even) .cover svg{transform:rotate(6deg)}.tile strong{width:100%;padding:13px 0;border-top:2px solid;font-size:16px}.add{position:absolute;right:10px;top:10px;border:1.8px solid;border-radius:50%;background:#fffef8;width:27px;height:27px;font:22px/23px Arial}.cover img{position:absolute;width:100%;height:100%;object-fit:cover}.name{position:absolute;bottom:0;width:100%;padding:25px 6px 8px;background:linear-gradient(transparent,#000d);color:white;text-shadow:0 1px 2px black;overflow-wrap:anywhere}footer{text-align:center;padding:40px;color:#756e63;font-size:13px}
+dialog{width:min(490px,94%);border:2px solid;border-radius:18px;padding:22px;color:inherit;box-shadow:5px 5px;background:#fffdf5}dialog::backdrop{background:#211e185e;backdrop-filter:blur(3px)}h2{margin:0 auto 0 0;font-size:21px}input,select{min-width:0;padding:11px;border:1.6px solid;border-radius:9px;background:white}input{flex:1}#results{max-height:36vh;overflow:auto;margin:16px 0;color:#686258}#results button{width:100%;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid #ddd;border-radius:0;color:#24221f;padding:8px}#results img{width:49px;height:65px;object-fit:cover}small{display:block;font-weight:400;color:#746f65;margin-top:4px}.line{gap:8px;flex-wrap:wrap}.line+.line{margin-top:18px}#remove{margin-left:auto;color:#a43724}button[hidden]{display:none}
+@media(max-width:850px){#grid{grid-template-columns:repeat(3,1fr)}#count{width:100%}nav button{padding:7px 12px}}
+@media(max-width:580px){header button{padding:7px;font-size:13px}.brand{font-size:16px}.brand svg{width:32px}header{gap:7px}h1{margin-top:21px}p{font-size:13px;margin-bottom:24px}#grid{grid-template-columns:repeat(2,1fr);gap:15px 12px}.tile strong{font-size:14px;padding:10px 0}nav{gap:6px}nav button{font-size:13px;padding:6px 10px}.add{top:6px;right:6px;width:23px;height:23px;line-height:19px}#count{margin-top:7px}.line button{padding:8px}}
+
+.tile{justify-content:flex-start}.why{padding:0 12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;text-align:left;color:#554d46;font-weight:450;font-size:14px;line-height:1.55}.why:empty:before{content:'＋ 写最佳理由';color:#81786d}textarea{display:block;width:100%;border:1.6px solid;border-radius:9px;padding:10px;font:inherit;resize:vertical;margin:7px 0 12px}#results{max-height:27vh}#meter{float:right;color:#766e62}#keep{margin-bottom:14px;width:100%}
+
+a{color:inherit;text-decoration:none;font-weight:750}
+nav .tile{display:flex;align-items:center;border:2px solid;transition:.2s;text-align:center}
+body:not(.inside) nav{display:grid;grid-template-columns:repeat(5,1fr);gap:17px;margin:55px auto 90px}
+body:not(.inside) h1{margin-top:8vh}
+nav .cover{aspect-ratio:.88}
+nav .cover svg{width:68%}
+.inside main{max-width:820px}
+.inside #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.inside nav a:hover{text-decoration:underline}
+.inside p{margin-bottom:16px}
+@media(max-width:950px){body:not(.inside) nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){body:not(.inside) nav{grid-template-columns:repeat(2,1fr);margin:28px 0}body:not(.inside) h1{margin-top:30px}.inside #grid{gap:12px 8px}.inside .tile strong{font-size:12px;padding:9px 2px}.inside .tile{border-radius:10px;box-shadow:2px 2px}.inside .cover{aspect-ratio:.88}.inside .why{font-size:12px;padding:0 5px 8px}.inside .name{font-size:12px}.inside .add{width:18px;height:18px;line-height:15px;font-size:16px;right:3px;top:3px}.inside h1{font-size:7vw}}
+#exportPanel{max-height:92dvh;width:min(510px,94%)}#exportPanel p{margin:12px 0;font-size:14px;line-height:1.5}#poster{width:100%;max-height:52vh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}#exportActions{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}#exportActions[hidden],#poster[hidden]{display:none}#downloadPng{padding:10px 20px;border:2px solid;border-radius:10px}#openPng{text-decoration:underline}
+</style>
+<header><a class="brand" href="#home" id="logo"></a><button id="reset">清空</button><button class="gold" id="output">导出图片</button></header>
+<main><h1 id="hero"></h1><p>点击格子选作品，写下你心中的最佳理由</p><nav id="tabs"></nav><div id="grid"></div><footer>2026 年末放映室　·　自动保存在此浏览器　·　条目来自 Bangumi</footer></main>
+<dialog id="modal"><div class="line"><h2 id="titleText"></h2><button onclick="modal.close()">×</button></div><div class="line"><input id="query" placeholder="输入作品名搜索" maxlength="70"><button hidden id="lookup">搜作品</button><select id="type"></select></div><div id="results"></div><label for="reason"><b>最佳理由</b> · 选填 <small id="meter"></small></label><textarea id="reason" rows="2" maxlength="60" placeholder="哪一刻让你决定把这一票投给它？"></textarea><button class="gold" id="keep">保存理由</button><div class="line"><button id="upload">上传封面</button><input hidden type="file" accept="image/*" id="file"><button id="manual" class="gold">仅填名称</button><button id="remove">移除</button></div></dialog>
+<dialog id="exportPanel" aria-labelledby="exportTitle">
+<div class="line"><h2 id="exportTitle">导出预览</h2><button id="dismissExport" aria-label="关闭预览">×</button></div>
+<p role="status" id="exportMessage"></p>
+<img id="poster" alt="年度榜单预览" hidden>
+<div id="exportActions" hidden><a class="gold" id="downloadPng" download>下载 PNG</a><a id="openPng" target="_blank" rel="noopener">打开原图</a></div>
+</dialog>
+<script>window.addEventListener('hashchange',()=>location.reload())
+const cats=['电影','番剧','游戏','音乐','综合'],types=[[6,2],[2],[4],[3],[]],colors=['#ff9476','#91c6ff','#a9db92','#c1a3fa','#ffda47'],bg=['#ffe1d5','#dcedff','#e0f2d7','#eee4ff','#fff2bf']
+const labels='最感动电影 最佳动画电影 最佳喜剧 最意难平电影 最佳视觉效果 最伟大番剧 最佳原创番 最治愈番 最意难平番 最佳续作 年度最佳游戏 最上瘾游戏 最打动剧情 最佳独立游戏 最佳游戏配乐 年度最佳歌曲 最循环单曲 最惊喜专辑 最佳主题曲 最治愈旋律 年度黑马 最大失望 最想安利给朋友 最期待续作 最想清空记忆重温'.split(' ')
+const svg=(s,v=100)=>'<svg aria-hidden="true" viewBox="0 0 '+v+' '+v+'" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'+s+'</svg>'
+const face='<path d="M41 54v4m18-4v4m-14 6q5 6 10 0"/>'
+const art=[
+'<rect x="17" y="36" width="66" height="46" rx="6"/><path fill="white" d="M17 37h66v10H17zM17 36l-3-11 63-13 3 11z"/><path d="M26 34l6-12m11 9 6-13m11 9 6-12M27 37l8 10m10-10 8 10m9-10 8 10"/>',
+'<path d="M39 12l11 14 15-15M30 79v6m40-6v6"/><rect x="12" y="26" width="76" height="54" rx="12"/><rect x="20" y="34" width="49" height="38" rx="9" fill="white"/><path d="M78 41v2m0 9v2m-3 10h6"/>',
+'<path d="M50 32q-28-11-33 11L9 71q-3 21 14 13l16-16h22l16 16q17 8 14-13l-8-28Q78 21 50 32Z"/><path fill="white" d="M27 42h7v6h6v7h-6v6h-7v-6h-6v-7h6z"/><circle cx="68" cy="55" r="4" fill="#fff"/><circle cx="77" cy="45" r="4" fill="#ff9476"/><path d="M46 61h8M50 31Q44 18 59 17"/>',
+'<path d="M14 61V48a36 36 0 0172 0v13H76V48a26 26 0 00-52 0v13Z"/><rect x="11" y="48" width="20" height="34" rx="8"/><rect x="69" y="48" width="20" height="34" rx="8"/><path d="M54 67V41l9 5" fill="none"/><ellipse cx="47" cy="68" rx="7" ry="5"/>',
+'<path d="M45 13Q50 3 55 13L65 33 87 36Q97 38 90 46L74 62 78 84Q79 94 69 89L50 79 31 89Q21 94 22 84L26 62 10 46Q3 38 13 36L35 33Z"/>']
+function icon(k,big=false){return svg('<g fill="'+colors[k]+'">'+art[k]+'</g>'+(k==0||k==1||k==4?'<g transform="'+['translate(0 0)','translate(-6 -10)','','','translate(0 -8)'][k]+'">'+face+'</g>':'')+(big?'<path stroke-width="2.5" d="M6 40v10m-4-5h8M88 15v14m-6-7h12M83 85v9m-4-4h8"/>':'' )).replace('3.3',big?'3.3':'5')}
+logo.innerHTML=icon(4)+'年末放映室'
+hero.innerHTML=svg('<path stroke-width="6" d="M18 52l39 5M39 15l27 24M33 87l26-12"/>')+'<b>2026</b><span>我的年度最佳</span>'+svg('<path fill="#ffda47" stroke-width="5" d="M46 6Q49 42 78 45Q49 50 46 85Q42 50 13 45Q42 42 46 6Z"/><path d="M84 6v20M74 16h20"/>')
+reset.innerHTML=svg('<path d="M4 10a8 8 0 118 10M4 4v6h6"/>',24).replace('3.3','2')+'清空'
+output.innerHTML=svg('<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',24).replace('3.3','2')+'导出图片'
+let data=JSON.parse(localStorage.getItem('awards26')||'{}'),filter=-1,index,controller,timer
+labels.push('最佳作画','最佳角色塑造','最佳片尾曲','最佳插曲')
+labels.push('最佳导演','最佳表演','最佳配乐','最想重看电影','最佳单集','最佳世界观','最佳美术风格','最佳多人游戏','最惊喜玩法','最沉浸世界','最佳翻唱','最佳现场','最有共鸣的作品','最惊喜联动','年度遗珠','最有后劲的作品')
+const groups=[[0,1,2,3,4,29,30,31,32],[5,6,7,8,9,25,26,33,34],[10,11,12,13,14,35,36,37,38],[15,16,17,18,19,27,28,39,40],[41,20,22,45,46,47,23,42,43,21,44,24]]
+const special=location.hash.slice(1)==='special'
+const oldLabels=labels.slice()
+const revised={20:'年度意外之喜',21:'最勇敢的尝试',22:'最想安利给朋友',23:'最佳旅行',24:'最想重来的一天',41:'最有共鸣的作品',42:'最难忘的相遇',43:'最治愈的小事',44:'最有成就感的事',45:'最佳线下活动',46:'年度最佳摄影',47:'年度最佳回忆'}
+labels.push(revised[45],revised[46],revised[47])
+const labelFor=j=>data[j]?.award||(data[j]&&oldLabels[j])||revised[j]||labels[j]
+const routes=['movie','anime','game','music','special']
+filter=routes.indexOf(location.hash.slice(1))
+const category=j=>groups.findIndex(g=>g.includes(j))
+const slots=()=>groups[filter]||[]
+const heading=filter<0?'我的年度最佳':cats[filter]+'年度最佳'
+document.title='2026 '+heading+' · 年末放映室'
+hero.querySelector('span').textContent=heading
+if(filter<0){
+reset.hidden=output.hidden=true
+document.querySelector('main p').textContent='选一个主题，制作你的年度榜单'
+}else{
+document.body.classList.add('inside')
+logo.href='#home'
+logo.title='返回主题首页'
+}
+if(special){
+document.querySelector('main p').textContent='12 格收藏这一年。作品、照片、活动，或只属于你的一天。'
+query.placeholder='写下作品、活动或经历的名字'
+type.hidden=true
+type.style.display='none'
+upload.textContent='上传照片'
+manual.textContent='保存记录'
+reason.placeholder='那天发生了什么？为什么你还记得它？'
+document.querySelector('label b').textContent='回忆与理由'
+keep.textContent='保存修改'
+document.querySelector('footer').textContent='照片与文字保存在当前浏览器 · 点击「搜作品」才会将名称发送给 Bangumi'
+lookup.hidden=false
+lookup.onclick=()=>search(true)
+}
+reason.oninput=()=>meter.textContent=reason.value.length+' / 60'
+keep.onclick=()=>put(special?(query.value.trim()||data[index].name):data[index].name,data[index].url)
+function btn(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function draw(){
+tabs.replaceChildren();grid.replaceChildren()
+if(filter<0){
+cats.forEach((name,k)=>{
+let a=document.createElement('a')
+a.href='#'+routes[k];a.className='tile';a.style.setProperty('--bg',bg[k])
+a.innerHTML='<div class="cover">'+icon(k,true)+'</div><strong>'+name+'年度最佳　↗</strong>'
+tabs.append(a)
+})
+return
+}
+tabs.innerHTML='<a href="#home">← 返回主题首页</a>'
+slots().forEach(j=>{let l=labelFor(j),k=category(j);if(filter!=-1&&filter!=k)return
+let b=btn(grid,'',()=>edit(j)),d=data[j];b.className='tile';b.innerHTML='<div class="cover" style="--bg:'+bg[k]+'">'+icon(k,true)+'</div><strong>'+l+'</strong>';let c=b.firstChild
+if(d){if(d.url){let im=new Image;im.referrerPolicy='no-referrer';im.src=d.url;im.onerror=()=>im.remove();c.append(im)}let s=document.createElement('span');s.className='name';s.textContent=d.name;c.append(s);let w=document.createElement('div');w.className='why';w.textContent=d.reason||'';b.append(w)}
+c.insertAdjacentHTML('beforeend','<span class="add">'+(d?'↗':'+')+'</span>')})}
+function save(next){try{let merged=JSON.parse(localStorage.getItem('awards26')||'{}');for(let j of slots()){if(next[j])merged[j]=next[j];else delete merged[j]}localStorage.setItem('awards26',JSON.stringify(merged));data=merged;modal.close();draw()}catch{alert('浏览器空间不足，请缩小上传图片。')}}
+function put(name,url){save({...data,[index]:{award:labelFor(index),name,url,reason:reason.value.trim()}})}
+reset.onclick=()=>{if(slots().some(j=>data[j])&&confirm('清空「'+heading+'」的记录与理由？'))save({})}
+function edit(j){index=j;reason.value=data[j]?.reason||'';reason.oninput();keep.hidden=!data[j];titleText.textContent=labelFor(j);manual.hidden=special&&!!data[j];query.value=data[j]?.name||'';type.innerHTML='<option>本分类</option><option>全部类型</option>';type.selectedIndex=category(j)===4?1:0;document.getElementById('remove').hidden=!data[j];modal.showModal();if(data[j]){results.textContent=special?'可直接修改标题和回忆，或上传新照片替换原图。':'修改理由后点保存。更换作品请重新输入关键词。';reason.focus()}else{query.focus();search()}}
+modal.onclose=()=>{controller?.abort();clearTimeout(timer)}
+document.getElementById('remove').onclick=()=>{let next={...data};delete next[index];save(next)}
+manual.onclick=()=>query.value.trim()||special&&reason.value.trim()?put(query.value.trim()||labelFor(index),''):query.focus()
+upload.onclick=()=>file.click()
+file.onchange=async()=>{let f=file.files[0],j=index;if(!f)return;file.value='';try{let im=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,650/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(modal.open&&j===index)put(query.value.trim()||(special?labelFor(j):f.name.split('.')[0]),c.toDataURL('image/jpeg',.8))}catch{alert('请选择有效图片')}}
+query.oninput=type.onchange=search
+function search(explicit=false){
+clearTimeout(timer);controller?.abort();let q=query.value.trim();if(special&&(explicit!==true||!q)){results.textContent=explicit===true?'请先输入作品名。':'写好后点保存，或上传照片直接存入格子。';return}results.textContent=q?'搜索中…':'可先写理由再选作品，也可选好后点格子补写。';if(!q)return
+timer=setTimeout(async()=>{let ctrl=controller=new AbortController(),t=type.selectedIndex?[]:types[category(index)]
+try{let res=await fetch('https://api.bgm.tv/v0/search/subjects?limit=20',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keyword:q,filter:{nsfw:false,...(t.length?{type:t}:{})}}),signal:ctrl.signal})
+if(!res.ok)throw Error();let rows=(await res.json()).data||[];if(ctrl.signal.aborted)return
+results.textContent=rows.length?'':'没有匹配作品，试试原名、全部类型或上传封面。'
+for(let r of rows){let name=r.name_cn||r.name,url=r.images?.large||r.images?.common||'',b=btn(results,'',()=>put(name,url)),im=new Image;if(url){im.referrerPolicy='no-referrer';im.src=r.images.medium||url;im.onerror=()=>im.remove();b.append(im)}let s=document.createElement('span'),a=document.createElement('small');s.textContent=name;a.textContent=[r.date,r.name!==name?r.name:''].filter(Boolean).join(' · ');s.append(a);b.append(s)}
+}catch{if(!ctrl.signal.aborted)results.textContent='暂时无法连接 Bangumi，可手动填写或上传图片。'}},400)}
+draw()
+let lastPoster
+dismissExport.onclick=()=>exportPanel.close()
+output.onclick=async()=>{
+exportActions.hidden=poster.hidden=true
+exportMessage.textContent='正在生成榜单，请稍候…'
+exportPanel.showModal()
+
+let snapshot=data,old=output.innerHTML;output.disabled=true;output.textContent='生成中…'
+try{
+let c=document.createElement('canvas');let row=slots().some(j=>snapshot[j]?.reason)?514:348;c.width=1968;c.height=2*(200+Math.ceil(slots().length/3)*row);let x=c.getContext('2d'),miss=0;x.scale(2,2)
+x.fillStyle='#faf8ef';x.fillRect(0,0,984,c.height/2);x.textAlign='center';x.fillStyle='#24221f';x.font='900 68px sans-serif';x.fillText('2026 '+heading,492,110)
+await Promise.all(slots().map(async(j,pos)=>{let l=labelFor(j)
+let d=snapshot[j],k=category(j),u=40+pos%3*308,v=165+Math.floor(pos/3)*row,im=new Image;im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'
+im.src=d?.url?.startsWith('https:')?d.url:d?.url||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon(k,true).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"'))
+try{await Promise.race([im.decode(),new Promise((_,reject)=>setTimeout(reject,10000))])}catch{im=null;if(d?.url)miss++}
+x.save();x.translate(u,v);x.beginPath();x.roundRect?x.roundRect(0,0,288,row-22,18):x.rect(0,0,288,row-22);x.clip();x.fillStyle=bg[k];x.fillRect(0,0,288,row-22)
+if(im&&d?.url){let s=Math.max(288/im.width,268/im.height);x.drawImage(im,144-im.width*s/2,134-im.height*s/2,im.width*s,im.height*s)}else if(im)x.drawImage(im,64,48,160,160)
+if(d){x.fillStyle='#000b';x.fillRect(0,218,288,50);x.fillStyle='white';x.font='bold 23px sans-serif';x.fillText(d.name,144,251,268)}
+x.fillStyle='#fffef8';x.fillRect(0,268,288,224);x.fillStyle='#24221f';x.font='bold 26px sans-serif';x.fillText(l,144,307,270);if(d?.reason){x.font='20px sans-serif';x.fillStyle='#554d46';x.textAlign='left';let lines=[],line='';for(let letter of d.reason.replace(/\s+/g,' ')){if(x.measureText(line+letter).width>258){lines.push(line);line=''}line+=letter}lines.push(line);lines.forEach((line,i)=>x.fillText(line,15,344+i*26,258))}x.lineWidth=7;x.stroke();x.restore()
+}))
+const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG')),'image/png'))
+c.width=c.height=1
+if(lastPoster)URL.revokeObjectURL(lastPoster)
+lastPoster=URL.createObjectURL(blob)
+poster.src=lastPoster
+downloadPng.href=openPng.href=lastPoster
+downloadPng.download='2026'+heading+'.png'
+poster.hidden=exportActions.hidden=false
+exportMessage.textContent=(miss?miss+' 张图片无法导出，已保留文字。可改用本地照片。':'')+'点击下方下载，也可以长按或右键保存图片。'
+}catch(err){
+exportMessage.textContent='生成失败，请关闭预览后重试。若仍失败，请用系统浏览器打开本页。'
+console.error(err)
+}finally{output.disabled=false;output.innerHTML=old}}
+</script></html>
